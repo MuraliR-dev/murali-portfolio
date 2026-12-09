@@ -1,4 +1,5 @@
 import React from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
@@ -14,21 +15,29 @@ import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <SkillProficiency />
-        <Projects />
-        <Statistics />
-        <LearningJourney />
-        <ResumeCTA />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="App">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+
+        <Navbar />
+
+        <main id="main-content">
+          <Hero />
+          <About />
+          <Skills />
+          <SkillProficiency />
+          <Projects />
+          <Statistics />
+          <LearningJourney />
+          <ResumeCTA />
+          <Contact />
+        </main>
+
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }
 

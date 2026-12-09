@@ -35,11 +35,16 @@ const Skills = () => {
               key={skill.name}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.4, delay: (i % 6) * 0.05 }}
               whileHover={{ y: -8, scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
             >
-              <span className="skills__icon" style={{ color: skill.color }}>
+              <span
+                className="skills__icon"
+                style={{ color: skill.color }}
+                aria-hidden="true"
+              >
                 {skill.icon}
               </span>
               <p className="skills__name">{skill.name}</p>

@@ -25,7 +25,9 @@ const About = () => {
             transition={{ duration: 0.6 }}
           >
             <div className="about__image">
-              <span className="about__avatar">🧑🏻‍💻</span>
+              <span className="about__avatar" role="img" aria-label="Developer avatar">
+                🧑🏻‍💻
+              </span>
             </div>
           </motion.div>
 
@@ -37,10 +39,11 @@ const About = () => {
             transition={{ duration: 0.6, delay: 0.15 }}
           >
             <p className="about__text">
-              I'm Murali from nambiyur, I complted my Bachelor's degree in Computer Science in Government Arts and Science College, Thittamlai.
-              after I completed my certification in MERN Stack Development from Elysium Acadamy coimbatore. I have a strong foundation in web 
-              development and a passion for creating dynamic and responsive web applications.
-
+              I'm Murali from Nambiyur. I completed my Bachelor's degree in Computer
+              Science at Government Arts and Science College, Thittamalai. After that,
+              I completed my certification in MERN Stack Development from Elysium
+              Academy, Coimbatore. I have a strong foundation in web development and a
+              passion for creating dynamic and responsive web applications.
             </p>
 
             <div className="about__cards">
@@ -54,8 +57,10 @@ const About = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.1 }}
                 >
-                  <span className="about__card-icon">{card.icon}</span>
-                  <div>
+                  <span className="about__card-icon" aria-hidden="true">
+                    {card.icon}
+                  </span>
+                  <div className="about__card-text">
                     <p className="about__card-value">{card.value}</p>
                     <p className="about__card-label">{card.label}</p>
                   </div>

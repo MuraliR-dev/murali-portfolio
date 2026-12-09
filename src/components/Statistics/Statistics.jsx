@@ -21,11 +21,13 @@ const Statistics = () => {
               key={stat.label}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
             >
-              <span className="statistics__icon">{stat.icon}</span>
-              <div>
+              <span className="statistics__icon" aria-hidden="true">
+                {stat.icon}
+              </span>
+              <div className="statistics__text">
                 <p className="statistics__value">{stat.value}</p>
                 <p className="statistics__label">{stat.label}</p>
               </div>

@@ -1,6 +1,9 @@
 .App {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
+  /* clip = horizontal scroll block pannum, aana sticky navbar ah break pannaadhu */
+  overflow-x: clip;
 }
 
 main {
@@ -8,13 +11,28 @@ main {
   flex-direction: column;
 }
 
+/* fluid section spacing: mobile ~56px, desktop 90px */
 section {
-  padding: 90px 0;
   position: relative;
+  padding: clamp(56px, 9vw, 90px) 0;
 }
 
-@media (max-width: 768px) {
-  section {
-    padding: 60px 0;
-  }
+/* ---------- Skip link (keyboard users) ---------- */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--gradient-primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transform: translateY(-200%);
+  transition: transform 0.25s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }

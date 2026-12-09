@@ -1,4 +1,6 @@
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -19,26 +21,47 @@
   --border-purple: rgba(139, 92, 246, 0.35);
   --glow-purple: 0 0 20px rgba(139, 92, 246, 0.35);
   --glow-purple-strong: 0 0 35px rgba(139, 92, 246, 0.55);
+
+  /* layout */
+  --nav-h: 68px; /* Navbar.css mobile la override pannum */
+  --container-pad: clamp(16px, 4vw, 32px);
+
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
+  min-height: 100vh;
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg-dark);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: hidden; /* html la illa, body la mattum (sticky navbar ku safe) */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: 'Space Grotesk', 'Poppins', sans-serif;
 }
 
 a {
   text-decoration: none;
   color: inherit;
+}
+
+a,
+button,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {
@@ -56,6 +79,22 @@ img {
   display: block;
 }
 
+::selection {
+  background: rgba(139, 92, 246, 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple-light);
+  outline-offset: 3px;
+}
+
+/* ---------- Scrollbar ---------- */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--purple) var(--bg-dark);
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -69,10 +108,11 @@ img {
   border-radius: 10px;
 }
 
+/* ---------- Layout helpers ---------- */
 .section-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 var(--container-pad);
 }
 
 .section-label {
@@ -82,7 +122,7 @@ img {
   letter-spacing: 1.5px;
   font-size: 0.85rem;
   text-transform: uppercase;
-  margin-bottom: 28px;
+  margin-bottom: clamp(20px, 3vw, 28px);
   position: relative;
   padding-left: 14px;
 }
@@ -107,41 +147,71 @@ img {
   background-clip: text;
 }
 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--gradient-primary);
-  color: #fff;
-  padding: 13px 26px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.35);
-}
-
-.btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.55);
-}
-
+/* ---------- Buttons ---------- */
+.btn-primary,
 .btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: transparent;
-  color: var(--text-primary);
-  padding: 13px 26px;
+  min-height: 48px;
+  padding: 0 26px;
   border-radius: 10px;
   font-weight: 600;
   font-size: 0.95rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: all 0.3s ease;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease,
+    background 0.3s ease;
 }
 
-.btn-secondary:hover {
+.btn-primary {
+  background: var(--gradient-primary);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.35);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* hover = mouse irukkura device la mattum (phone la sticky hover varaadhu) */
+@media (hover: hover) {
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(139, 92, 246, 0.55);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--purple);
+    background: rgba(139, 92, 246, 0.08);
+    transform: translateY(-3px);
+  }
+}
+
+/* touch press feedback */
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary:active {
   border-color: var(--purple);
-  background: rgba(139, 92, 246, 0.08);
-  transform: translateY(-3px);
+  background: rgba(139, 92, 246, 0.12);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

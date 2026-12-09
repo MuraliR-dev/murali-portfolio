@@ -11,13 +11,29 @@ const Footer = () => {
         <p className="footer__copyright">© {year} Murali. All rights reserved.</p>
 
         <div className="footer__socials">
-          <a href="https://github.com" target="_blank" rel="noreferrer"><FiGithub /></a>
-          <a href="https://linkedin.com" target="_blank" rel="noreferrer"><FiLinkedin /></a>
-          <a href="mailto:murali@example.com"><FiMail /></a>
+          <a
+            href="https://github.com/MuraliR-dev"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+          >
+            <FiGithub />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/murali-r-a28065329/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+            <FiLinkedin />
+          </a>
+          <a href="mailto:muralirangasamy8@gmail.com" aria-label="Email">
+            <FiMail />
+          </a>
         </div>
 
         <p className="footer__credit">
-          Built with <FiHeart className="footer__heart" /> and lots of ☕
+          Built with <FiHeart className="footer__heart" aria-label="love" /> and lots of ☕
         </p>
       </div>
     </footer>

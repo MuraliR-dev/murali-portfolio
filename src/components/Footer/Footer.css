@@ -1,3 +1,4 @@
+/* ============ FOOTER (Desktop) ============ */
 .footer {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   padding: 26px 0;
@@ -17,11 +18,22 @@
   color: var(--text-muted);
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 6px;
+  margin: 0;
+  line-height: 1.5;
 }
 
 .footer__heart {
   color: #ec4899;
+  flex-shrink: 0;
+  animation: footerPulse 2s ease-in-out infinite;
+}
+
+@keyframes footerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
 }
 
 .footer__socials {
@@ -34,21 +46,92 @@
   height: 34px;
   border-radius: 50%;
   background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--text-secondary);
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.footer__socials a:hover {
-  background: var(--gradient-primary);
-  color: #fff;
+.footer__socials a:focus-visible {
+  outline: 2px solid var(--purple-light, #a78bfa);
+  outline-offset: 3px;
 }
 
+@media (hover: hover) {
+  .footer__socials a:hover {
+    background: var(--gradient-primary);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+}
+
+/* ============ TABLET (601px - 900px) ============ */
+@media (max-width: 900px) and (min-width: 601px) {
+  .footer__container {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .footer__copyright,
+  .footer__credit {
+    font-size: 0.8rem;
+  }
+}
+
+/* ============ MOBILE (<= 600px) ============ */
 @media (max-width: 600px) {
+  .footer {
+    padding: 28px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
   .footer__container {
     flex-direction: column;
     text-align: center;
+    gap: 14px;
+  }
+
+  /* visual order: socials -> copyright -> credit */
+  .footer__socials {
+    order: 1;
+    gap: 14px;
+  }
+
+  .footer__copyright {
+    order: 2;
+  }
+
+  .footer__credit {
+    order: 3;
+  }
+
+  .footer__socials a {
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
+  }
+
+  .footer__socials a:active {
+    background: var(--gradient-primary);
+    color: #fff;
+    transform: scale(0.94);
+  }
+
+  .footer__copyright,
+  .footer__credit {
+    font-size: 0.82rem;
+  }
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+  .footer__heart {
+    animation: none;
+  }
+
+  .footer__socials a {
+    transition: none;
   }
 }

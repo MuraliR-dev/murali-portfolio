@@ -4,12 +4,12 @@ import { FiDownload, FiArrowRight, FiGithub, FiLinkedin, FiMail } from 'react-ic
 import './Hero.css';
 import heroImage from "../../assets/images/hero-img.png";
 
-
 const Hero = () => {
   return (
     <section id="home" className="hero">
       <div className="hero__glow hero__glow--1" />
       <div className="hero__glow hero__glow--2" />
+
       <div className="section-container hero__container">
         <motion.div
           className="hero__content"
@@ -36,16 +36,38 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary"
-             >
-            <FiDownload />
+            >
+              <FiDownload />
               <span>Download Resume</span>
-          </a>
+            </a>
           </div>
 
           <div className="hero__socials">
-            <a href="https://github.com/MuraliR-dev" target="_blank" rel="noreferrer" className="hero__social-icon"><FiGithub /></a>
-            <a href="https://www.linkedin.com/in/murali-r-a28065329/" target="_blank" rel="noreferrer" className="hero__social-icon"><FiLinkedin /></a>
-            <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=CllgCJZWxfdpQGCBTdPBlWMgpXHFChKtsLldlFqQjtfFgthBlMSDtRjfjPKgLLXGhwLtGKdSsWL" className="hero__social-icon"><FiMail /></a>
+            <a
+              href="https://github.com/MuraliR-dev"
+              target="_blank"
+              rel="noreferrer"
+              className="hero__social-icon"
+              aria-label="GitHub"
+            >
+              <FiGithub />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/murali-r-a28065329/"
+              target="_blank"
+              rel="noreferrer"
+              className="hero__social-icon"
+              aria-label="LinkedIn"
+            >
+              <FiLinkedin />
+            </a>
+            <a
+              href="mailto:muralirangasamy8@gmail.com"
+              className="hero__social-icon"
+              aria-label="Email"
+            >
+              <FiMail />
+            </a>
           </div>
         </motion.div>
 
@@ -56,16 +78,15 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           <div className="hero__visual-glow" />
-          
-          <div className="hero__illustration">
-        
-         <img
-            src={heroImage}
-            alt="Murali Developer"
-            className="hero__developer-image"
-          />
-</div>
 
+          <div className="hero__illustration">
+            <img
+              src={heroImage}
+              alt="Murali Developer"
+              className="hero__developer-image"
+              decoding="async"
+            />
+          </div>
         </motion.div>
       </div>
     </section>

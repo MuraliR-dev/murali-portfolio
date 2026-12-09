@@ -1,3 +1,4 @@
+/* ============ HERO (Desktop) ============ */
 .hero {
   position: relative;
   padding-top: 90px;
@@ -5,38 +6,7 @@
   overflow: hidden;
 }
 
-.hero__illustration {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero__developer-image {
-  width: 100%;
-  max-width: 600px;
-  height: auto;
-  object-fit: contain;
-
-  filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.7));
-
-  animation: float 4s ease-in-out infinite;
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-12px);
-  }
-
-  100% {
-    transform: translateY(0px);
-  }
-}
-
+/* Background glows */
 .hero__glow {
   position: absolute;
   border-radius: 50%;
@@ -70,6 +40,7 @@
   z-index: 1;
 }
 
+/* Content */
 .hero__greeting {
   color: var(--text-secondary);
   font-size: 1.1rem;
@@ -122,6 +93,7 @@
   color: var(--text-primary);
   font-size: 1.1rem;
   transition: all 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hero__social-icon:hover {
@@ -130,6 +102,7 @@
   box-shadow: var(--glow-purple);
 }
 
+/* Visual */
 .hero__visual {
   position: relative;
   display: flex;
@@ -151,74 +124,272 @@
   position: relative;
   z-index: 2;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.hero__avatar {
-  font-size: 8rem;
-  filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.5));
-}
-
-.hero__laptop {
-  width: 220px;
-  height: 140px;
-  background: #12121e;
-  border: 2px solid rgba(139, 92, 246, 0.4);
-  border-radius: 10px;
-  padding: 14px;
-  margin-bottom: -10px;
-  box-shadow: var(--glow-purple);
-}
-
-.hero__laptop-screen {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.hero__code-line {
-  height: 6px;
-  border-radius: 3px;
-  opacity: 0.85;
-}
-
-.hero__float-icon {
-  position: absolute;
-  display: flex;
-  align-items: center;
   justify-content: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: rgba(20, 20, 32, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 1.6rem;
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
-  backdrop-filter: blur(6px);
+  align-items: center;
 }
 
+.hero__developer-image {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.7));
+  animation: heroFloat 4s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.hero__actions a:focus-visible,
+.hero__social-icon:focus-visible {
+  outline: 2px solid var(--purple-light, #a78bfa);
+  outline-offset: 3px;
+}
+
+/* ============ LARGE TABLET (<= 1024px) ============ */
+@media (max-width: 1024px) {
+  .hero {
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+
+  .hero__container {
+    gap: 24px;
+  }
+
+  .hero__name {
+    font-size: clamp(3rem, 6vw, 3.6rem);
+  }
+
+  .hero__title {
+    font-size: clamp(1.5rem, 3vw, 1.8rem);
+  }
+
+  .hero__visual {
+    min-height: 360px;
+  }
+
+  .hero__visual-glow {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* ============ TABLET & MOBILE (<= 900px) ============ */
 @media (max-width: 900px) {
+  .hero {
+    padding-top: clamp(40px, 8vw, 64px);
+    padding-bottom: 56px;
+  }
+
+  .hero__glow {
+    filter: blur(90px);
+  }
+
+  .hero__glow--1 {
+    width: 340px;
+    height: 340px;
+    top: -80px;
+    left: -120px;
+  }
+
+  .hero__glow--2 {
+    width: 320px;
+    height: 320px;
+    top: auto;
+    bottom: -60px;
+    right: -120px;
+  }
+
   .hero__container {
     grid-template-columns: 1fr;
+    gap: 28px;
     text-align: center;
   }
 
-  .hero__desc {
-    margin-left: auto;
-    margin-right: auto;
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
-  .hero__actions,
+  .hero__greeting {
+    font-size: clamp(1rem, 2.6vw, 1.1rem);
+  }
+
+  .hero__name {
+    font-size: clamp(2.8rem, 11vw, 3.8rem);
+    letter-spacing: -0.02em;
+  }
+
+  .hero__title {
+    font-size: clamp(1.3rem, 5vw, 1.7rem);
+    margin-bottom: 16px;
+  }
+
+  .hero__desc {
+    max-width: 520px;
+    margin: 0 auto 28px;
+    font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+    line-height: 1.7;
+  }
+
+  .hero__actions {
+    justify-content: center;
+    margin-bottom: 26px;
+  }
+
   .hero__socials {
     justify-content: center;
   }
 
-  .hero__name {
-    font-size: 3rem;
+  .hero__visual {
+    min-height: 0;
+    margin-top: 8px;
   }
 
-  .hero__visual {
-    margin-top: 40px;
+  .hero__visual-glow {
+    width: min(70vw, 320px);
+    height: min(70vw, 320px);
+  }
+
+  .hero__developer-image {
+    max-width: min(88%, 440px);
+    filter: drop-shadow(0 0 22px rgba(168, 85, 247, 0.55));
+  }
+}
+
+/* ============ MOBILE (<= 600px) ============ */
+@media (max-width: 600px) {
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 360px;
+    gap: 12px;
+  }
+
+  .hero__actions .btn-primary,
+  .hero__actions .btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 20px;
+    font-size: 1rem;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hero__actions .btn-primary:active,
+  .hero__actions .btn-secondary:active {
+    transform: scale(0.97);
+  }
+
+  .hero__social-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 1.2rem;
+  }
+
+  .hero__socials {
+    gap: 16px;
+  }
+}
+
+/* ============ SMALL PHONES (<= 480px) ============ */
+@media (max-width: 480px) {
+  .hero {
+    padding-top: 36px;
+    padding-bottom: 44px;
+  }
+
+  .hero__container {
+    gap: 20px;
+  }
+
+  .hero__desc {
+    margin-bottom: 24px;
+  }
+
+  .hero__developer-image {
+    max-width: 92%;
+    animation-duration: 5s;
+  }
+
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+}
+
+/* ============ VERY SMALL PHONES (<= 360px) ============ */
+@media (max-width: 360px) {
+  .hero__name {
+    font-size: 2.5rem;
+  }
+
+  .hero__title {
+    font-size: 1.2rem;
+  }
+
+  .hero__actions .btn-primary,
+  .hero__actions .btn-secondary {
+    font-size: 0.95rem;
+    min-height: 48px;
+  }
+}
+
+/* ============ LANDSCAPE PHONES ============ */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  .hero {
+    padding-top: 28px;
+    padding-bottom: 36px;
+  }
+
+  .hero__container {
+    grid-template-columns: 1.1fr 0.9fr;
+    text-align: left;
+    gap: 24px;
+  }
+
+  .hero__content {
+    align-items: flex-start;
+  }
+
+  .hero__desc {
+    margin: 0 0 20px;
+  }
+
+  .hero__actions {
+    flex-direction: row;
+    justify-content: flex-start;
+    max-width: none;
+    width: auto;
+  }
+
+  .hero__actions .btn-primary,
+  .hero__actions .btn-secondary {
+    width: auto;
+  }
+
+  .hero__socials {
+    justify-content: flex-start;
+  }
+
+  .hero__developer-image {
+    max-width: 100%;
+  }
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+  .hero__developer-image {
+    animation: none;
   }
 }
