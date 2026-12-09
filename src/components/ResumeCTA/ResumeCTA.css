@@ -1,0 +1,77 @@
+.resume-cta {
+  padding: 40px 0;
+}
+
+.resume-cta__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(236, 72, 153, 0.08));
+  border: 1px solid var(--border-purple);
+  border-radius: 20px;
+  padding: 40px;
+  overflow: hidden;
+}
+
+.resume-cta__glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.3), transparent 70%);
+  top: -100px;
+  right: -80px;
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.resume-cta__left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.resume-cta__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--purple-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.resume-cta__title {
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.resume-cta__desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 460px;
+}
+
+.resume-cta__btn {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .resume-cta__card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .resume-cta__left {
+    flex-direction: column;
+  }
+}
